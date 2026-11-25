@@ -1,6 +1,10 @@
+import { Link, useMatch } from "react-router-dom";
 import Style from "./Header.style.module.scss";
 
 export const Header = () => {
+  const isVacancies = Boolean(useMatch("/vacancies/*"));
+  const isAbout = Boolean(useMatch("/about"));
+
   return (
     <header className={Style.header}>
       <div className={Style.logo}>
@@ -9,12 +13,31 @@ export const Header = () => {
       </div>
 
       <nav className={Style.navigation}>
-        <a href="#" className={Style["active-link"]}>
+        <Link
+          to="/vacancies"
+          className={
+            isVacancies
+              ? Style["active-link"]
+              : `${Style["active-link"]} ${Style["about-link"]}`
+          }
+          aria-current={isVacancies ? "page" : undefined}
+        >
           Вакансии FE
-          <span className={Style.dot} />
-        </a>
+          {isVacancies && <span className={Style.dot} />}
+        </Link>
 
-        <span className={Style["about-link"]}>Обо мне</span>
+        <Link
+          to="/about"
+          className={
+            isAbout
+              ? Style["active-link"]
+              : `${Style["active-link"]} ${Style["about-link"]}`
+          }
+          aria-current={isAbout ? "page" : undefined}
+        >
+          Обо мне
+          {isAbout && <span className={Style.dot} />}
+        </Link>
       </nav>
     </header>
   );

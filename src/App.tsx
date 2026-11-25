@@ -7,10 +7,11 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { Header } from "./components/Header/Header";
+import { Layout } from "./Layout";
 import { Search } from "./components/Search/Search";
 import { Filters } from "./components/Filters/Filters";
 import { JobList } from "./components/JobList/JobList";
+import { AboutPage } from "./pages/AboutPage";
 import { VacancyPage } from "./pages/VacancyPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { useTypedDispatch } from "./hooks/redux";
@@ -66,25 +67,24 @@ const App = () => {
   const { search } = useLocation();
 
   return (
-    <>
-      <Header />
-
-      <Routes>
+    <Routes>
+      <Route element={<Layout />}>
         <Route
-          path="/"
+          index
           element={<Navigate to={`/vacancies/moscow${search}`} replace />}
         />
 
-        <Route path="/vacancies" element={<VacanciesPage />}>
+        <Route path="vacancies" element={<VacanciesPage />}>
           <Route index element={<Navigate to={`moscow${search}`} replace />} />
           <Route path="moscow" element={<JobList />} />
           <Route path="petersburg" element={<JobList />} />
         </Route>
 
-        <Route path="/vacancies/:id" element={<VacancyPage />} />
+        <Route path="vacancies/:id" element={<VacancyPage />} />
+        <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </>
+      </Route>
+    </Routes>
   );
 };
 
